@@ -16,9 +16,14 @@ if (!isset($byepass)) {
 	} else {
 		$search = $search_item_name; /*purify the string for the search*/
 		/*jazing up the bloody query, we say*/
-		$searchQuery = "SELECT * FROM studentbio WHERE studentbio_lname LIKE '%".$search."%' OR studentbio_fname LIKE '%".$search."%'
-			OR std_bio_mobile LIKE '%".$search."%'	OR studentbio_internalid LIKE '%".$search."%'";
+		$searchQuery = "SELECT * FROM studentbio WHERE studentbio_lname LIKE :s1 OR studentbio_fname LIKE :s2
+			OR std_bio_mobile LIKE :s3	OR studentbio_internalid LIKE :s4";
 			$db_searchQuery = $dbh->prepare($searchQuery);
+			$like_term = '%'.$search.'%';
+			$db_searchQuery->bindParam(':s1', $like_term);
+			$db_searchQuery->bindParam(':s2', $like_term);
+			$db_searchQuery->bindParam(':s3', $like_term);
+			$db_searchQuery->bindParam(':s4', $like_term);
 			$db_searchQuery->execute();
 			$get_searchQuery_rows = $db_searchQuery->rowCount();
 			
